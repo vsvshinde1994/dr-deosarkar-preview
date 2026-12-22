@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="forest">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. S B Deosarkar — Design Previews</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Option 1: Charcoal & Warm Champagne (Executive Dark) */
+    [data-theme="champagne"] {
+      --bg: #0f0f0e;
+      --surface: #171715;
+      --surface-alt: #1f1e1b;
+      --fg: #f5f3ee;
+      --fg-muted: #a9a59a;
+      --fg-subtle: #7e7a70;
+      --border: #2a2925;
+      --accent: #c9a96e;
+      --accent-soft: rgba(201, 169, 110, 0.14);
+      --cta-bg: #f5f3ee;
+      --cta-fg: #0f0f0e;
+      --font-display: "Newsreader", Georgia, serif;
+      --font-body: "Inter", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --radius: 10px;
+    }
+
+    /* Option 2: Ivory & Deep Forest Green (Classic Editorial Light) */
+    [data-theme="forest"] {
+      --bg: #f9f7f2;
+      --surface: #ffffff;
+      --surface-alt: #f2eee5;
+      --fg: #1c221e;
+      --fg-muted: #4d5650;
+      --fg-subtle: #6b746d;
+      --border: #e2ddd3;
+      --accent: #143a2e;
+      --accent-soft: rgba(20, 58, 46, 0.08);
+      --cta-bg: #143a2e;
+      --cta-fg: #f9f7f2;
+      --font-display: "Newsreader", Georgia, serif;
+      --font-body: "Inter", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --radius: 6px;
+    }
+
+    /* Option 3: Midnight Navy & Slate Silver (Boardroom Minimal Dark) */
+    [data-theme="navy"] {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-alt: #16233b;
+      --fg: #f1f5f9;
+      --fg-muted: #94a3b8;
+      --fg-subtle: #64748b;
+      --border: #22304a;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.12);
+      --cta-bg: #f1f5f9;
+      --cta-fg: #0b1220;
+      --font-display: "IBM Plex Sans", system-ui, sans-serif;
+      --font-body: "IBM Plex Sans", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background 220ms ease, color 220ms ease;
+    }
+
+    /* Floating Preview Switcher */
+    .switcher-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 24px;
+      background: #09090b;
+      color: #f4f4f5;
+      border-bottom: 1px solid #27272a;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 12px;
+    }
+    .switcher-bar .label { color: #a1a1aa; font-weight: 500; }
+    .switcher-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .switcher-btn {
+      cursor: pointer;
+      border: 1px solid #3f3f46;
+      background: #18181b;
+      color: #d4d4d8;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      transition: all 150ms ease;
+    }
+    .switcher-btn:hover { border-color: #71717a; color: #fff; }
+    .switcher-btn.active { background: #fff; color: #09090b; border-color: #fff; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+    /* Site Header */
+    header.site-header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .monogram {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub { font-size: 11px; color: var(--fg-subtle); }
+    nav.site-nav { display: flex; gap: 22px; font-size: 13px; color: var(--fg-muted); }
+    nav.site-nav a { color: inherit; text-decoration: none; }
+    nav.site-nav a:hover { color: var(--fg); }
+
+    /* Hero */
+    .hero { border-bottom: 1px solid var(--border); padding: 64px 0 58px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    h1 {
+      margin-top: 14px;
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5vw, 56px);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .subtitle {
+      margin-top: 12px;
+      font-size: 18px;
+      color: var(--fg-muted);
+      font-weight: 500;
+    }
+    .bio {
+      margin-top: 16px;
+      max-width: 590px;
+      font-size: 15px;
+      color: var(--fg-muted);
+      line-height: 1.65;
+    }
+    .cta-row { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--cta-bg); color: var(--cta-fg); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--fg);
+      border-color: var(--border);
+    }
+
+    /* Executive Ledger / KPI card */
+    .ledger {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .ledger-row {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+    .ledger-row:last-child { border-bottom: none; }
+    .ledger-val {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--fg);
+      white-space: nowrap;
+    }
+    .ledger-lbl {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--fg-muted);
+      text-align: right;
+    }
+
+    /* Sections */
+    section.block { border-bottom: 1px solid var(--border); padding: 52px 0; }
+    .sec-head { margin-bottom: 28px; }
+    .sec-title {
+      margin-top: 6px;
+      font-family: var(--font-display);
+      font-size: 30px;
+      letter-spacing: -0.015em;
+      font-weight: 700;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .card h3 {
+      margin-top: 8px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .card p, .card li {
+      font-size: 13.5px;
+      color: var(--fg-muted);
+      line-height: 1.6;
+    }
+    .card ul { margin-top: 10px; padding-left: 16px; display: grid; gap: 6px; }
+
+    .tag-row { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    footer { padding: 40px 0 54px; }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--fg-muted);
+    }
+    .footer-mono { font-family: var(--font-mono); font-size: 12px; color: var(--fg); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      nav.site-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="switcher-bar">
+    <span class="label">Dr. S B Deosarkar · Interactive Design Preview (real CV content)</span>
+    <div class="switcher-btns">
+      <button class="switcher-btn" data-set="champagne">1. Charcoal &amp; Warm Champagne</button>
+      <button class="switcher-btn active" data-set="forest">2. Ivory &amp; Deep Forest Green</button>
+      <button class="switcher-btn" data-set="navy">3. Midnight Navy &amp; Slate Silver</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="monogram">SD</div>
+        <div>
+          <div class="brand-name">Dr. S B Deosarkar</div>
+          <div class="brand-sub">Professor of ENTC · Academic Leader</div>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a href="#leadership">Leadership</a>
+        <a href="#research">Research</a>
+        <a href="#patents">Patents</a>
+        <a href="#grants">Grants &amp; MoUs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Dr. BATU Lonere · Director – International Relations, PCU Pune</div>
+          <h1>Dr. S B Deosarkar</h1>
+          <p class="subtitle">Professor of Electronics &amp; Telecommunication Engineering</p>
+          <p class="bio">
+            Ph.D. in Microwave Communication Engineering (SAMEER, IIT Bombay). Over three decades of academic
+            leadership across Dr. BATU Lonere, VPCOE Baramati, World Bank TEQIP initiatives, and international
+            university partnerships spanning the USA, UK, Canada, and Europe.
+          </p>
+          <div class="cta-row">
+            <a href="#contact" class="btn btn-primary">Download Academic CV</a>
+            <a href="mailto:sbdeosarkar@dbatu.ac.in" class="btn btn-secondary">sbdeosarkar@dbatu.ac.in</a>
+          </div>
+        </div>
+
+        <div class="ledger">
+          <div class="ledger-row">
+            <span class="ledger-val">150+</span>
+            <span class="ledger-lbl">Peer-Reviewed Papers<br />&amp; 12 Book Chapters</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-val">16 Ph.D.</span>
+            <span class="ledger-lbl">Scholars Guided<br />60+ Postgraduates</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-val">₹70 Cr+</span>
+            <span class="ledger-lbl">World Bank TEQIP &amp;<br />Research Grants Led</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-val">03</span>
+            <span class="ledger-lbl">Patents Granted<br />(2 Intl. in 2024)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="leadership">
+      <div class="container">
+        <div class="sec-head">
+          <div class="eyebrow">01 / Leadership &amp; Governance</div>
+          <h2 class="sec-title">Academic Administration &amp; Appointments</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-kicker">Oct 2026</div>
+            <h3>Director – International Relations</h3>
+            <p>PCU, Pune — Leading global university partnerships, student/faculty exchange programs, and collaborative research initiatives.</p>
+          </article>
+          <article class="card">
+            <div class="card-kicker">1995 – 2024</div>
+            <h3>Dean, Registrar &amp; Controller of Examinations</h3>
+            <p>Dr. BATU Lonere — Also served as Head of Department (ENTC, 1992–2007) and Institute World Bank Project Director (2021–2024).</p>
+          </article>
+          <article class="card">
+            <div class="card-kicker">2010 – 2015</div>
+            <h3>Principal, VPCOE Baramati</h3>
+            <p>Savitribai Phule Pune University — Instituted Energy Engineering PG Program under the Obama-Singh Knowledge Initiative with NC State University (USA).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="patents">
+      <div class="container">
+        <div class="sec-head">
+          <div class="eyebrow">02 / Patents &amp; Research Excellence</div>
+          <h2 class="sec-title">Granted Patents &amp; Global Scholarship</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-kicker">Intl. Patent · Oct 2024</div>
+            <h3>Beam Steering-Switching Array (5G S-Band)</h3>
+            <p>Planar four-element antenna array granted under the Republic of South Africa Patents Act, 1978.</p>
+            <div class="tag-row"><span class="tag">5G S-Band</span><span class="tag">Antenna Array</span></div>
+          </article>
+          <article class="card">
+            <div class="card-kicker">Intl. Patent · Apr 2024</div>
+            <h3>Frequency Reconfigurable Antenna</h3>
+            <p>Fractal-shaped EBG structure published internationally via Sibanda &amp; Zantwijk, South Africa.</p>
+            <div class="tag-row"><span class="tag">EBG Structure</span><span class="tag">Microwave</span></div>
+          </article>
+          <article class="card">
+            <div class="card-kicker">Scopus Patent · 2020</div>
+            <h3>Alcoholism Level Detection Method</h3>
+            <p>Diagnostic detection method designed for rehabilitation centres, published by Springer, Cham.</p>
+            <div class="tag-row"><span class="tag">Springer</span><span class="tag">Healthcare</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="grants">
+      <div class="container">
+        <div class="sec-head">
+          <div class="eyebrow">03 / Grants, MoUs &amp; Recognition</div>
+          <h2 class="sec-title">Funding Impact &amp; International Honours</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-kicker">Major Research &amp; TEQIP Grants</div>
+            <ul>
+              <li><strong>₹54 Crore</strong> — TEQIP World Bank Mentorship Team Leader (AKTU Lucknow, UTU Dehradun, HPTU Hamirpur)</li>
+              <li><strong>₹12 Crore</strong> — Institute Project Director, TEQIP III World Bank Project</li>
+              <li><strong>₹4 Crore</strong> — 10 completed projects (MODROB, UGC, AICTE, State Govt.)</li>
+              <li><strong>₹60 Lakh</strong> — TI (USA) &amp; Michigan Tech Vibration Lab · <strong>₹40 Lakh</strong> Biomedical Lab</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-kicker">Selected Awards &amp; Global Recognition</div>
+            <ul>
+              <li><strong>LEAP Selectee (2020)</strong> — Cambridge University (UK) &amp; Delhi University</li>
+              <li><strong>Lifetime Achievement Award (2021)</strong> — COE Roorkee</li>
+              <li><strong>Excellence in Education Award</strong> — Indo-US Foundation, New York</li>
+              <li><strong>QEEE Best Centre Award (2013)</strong> — IIT Chennai &amp; NMCET New Delhi</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-name" style="font-size:16px;">Dr. S B Deosarkar</div>
+        <div>Dr. Babasaheb Ambedkar Technological University, Lonere, Dist. Raigad, Maharashtra – 402103</div>
+      </div>
+      <div class="footer-mono">sbdeosarkar@dbatu.ac.in &nbsp;·&nbsp; +91-9423140516</div>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.switcher-btn');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.documentElement.setAttribute('data-theme', btn.dataset.set);
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
