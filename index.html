@@ -258,13 +258,242 @@
 
     /* Sections */
     section.block { border-bottom: 1px solid var(--border); padding: 52px 0; }
-    .sec-head { margin-bottom: 28px; }
+    .sec-head {
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
     .sec-title {
       margin-top: 6px;
       font-family: var(--font-display);
       font-size: 30px;
       letter-spacing: -0.015em;
       font-weight: 700;
+    }
+
+    /* Section Variant Toggle */
+    .variant-toggle {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .variant-btn {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--fg-muted);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: all 150ms ease;
+    }
+    .variant-btn:hover { color: var(--fg); }
+    .variant-btn.active {
+      background: var(--surface);
+      color: var(--fg);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    /* LinkedIn-style Grouped Experience Variant */
+    .exp-variant { display: block; }
+    .exp-variant.hidden { display: none; }
+
+    .exp-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 30px;
+    }
+    .exp-org-block + .exp-org-block {
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .exp-row {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .exp-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .exp-logo-crest {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      border-radius: 10px;
+    }
+    .exp-logo-blue {
+      background: #1d4ed8;
+      border-color: #1e40af;
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .exp-logo-geo {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+    .exp-logo-geo::before {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      right: 4px;
+      top: 4px;
+      background: var(--fg-subtle);
+      opacity: 0.32;
+    }
+    .exp-logo-geo::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      left: 6px;
+      bottom: 4px;
+      background: var(--fg-muted);
+      opacity: 0.55;
+    }
+    .exp-org-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--fg);
+      line-height: 1.3;
+    }
+    .exp-org-meta {
+      margin-top: 2px;
+      font-size: 13.5px;
+      color: var(--fg-muted);
+    }
+    .exp-timeline {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+    .exp-role-row {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 14px;
+      position: relative;
+      padding-bottom: 20px;
+    }
+    .exp-role-row:last-child { padding-bottom: 0; }
+    .exp-rail {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .exp-dot {
+      width: 9px;
+      height: 9px;
+      margin-top: 6px;
+      border-radius: 999px;
+      background: var(--fg-subtle);
+      opacity: 0.7;
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+    .exp-role-row:first-child .exp-dot {
+      background: var(--accent);
+      opacity: 1;
+    }
+    .exp-rail::after {
+      content: "";
+      position: absolute;
+      top: 22px;
+      bottom: -2px;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: var(--border);
+    }
+    .exp-role-row:last-child .exp-rail::after { display: none; }
+    .exp-role-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .exp-role-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--fg);
+      line-height: 1.3;
+    }
+    .exp-present-badge {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    .exp-sub {
+      font-size: 13.5px;
+      color: var(--fg);
+      opacity: 0.88;
+      margin-top: 1px;
+    }
+    .exp-meta {
+      font-size: 13px;
+      color: var(--fg-muted);
+      margin-top: 1px;
+      line-height: 1.45;
+    }
+    .exp-desc {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--fg-muted);
+      line-height: 1.55;
+      max-width: 780px;
+    }
+    .exp-skill {
+      margin-top: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--fg);
+    }
+    .exp-skill svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+      .exp-sheet { padding: 18px 16px; }
+      .exp-row, .exp-role-row { grid-template-columns: 38px 1fr; gap: 10px; }
+      .exp-logo { width: 38px; height: 38px; font-size: 12px; }
     }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -410,25 +639,163 @@
     <section class="block" id="leadership">
       <div class="container">
         <div class="sec-head">
-          <div class="eyebrow">01 / Leadership &amp; Governance</div>
-          <h2 class="sec-title">Academic Administration &amp; Appointments</h2>
+          <div>
+            <div class="eyebrow">01 / Experience &amp; Governance</div>
+            <h2 class="sec-title">Experience</h2>
+          </div>
+          <div class="variant-toggle" role="tablist" aria-label="Experience section variant">
+            <button type="button" class="variant-btn active" data-exp-view="timeline" role="tab" aria-selected="true">Timeline View</button>
+            <button type="button" class="variant-btn" data-exp-view="cards" role="tab" aria-selected="false">Cards View</button>
+          </div>
         </div>
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-kicker">Oct 2026</div>
-            <h3>Director – International Relations</h3>
-            <p>PCU, Pune — Leading global university partnerships, student/faculty exchange programs, and collaborative research initiatives.</p>
-          </article>
-          <article class="card">
-            <div class="card-kicker">1995 – 2024</div>
-            <h3>Dean, Registrar &amp; Controller of Examinations</h3>
-            <p>Dr. BATU Lonere — Also served as Head of Department (ENTC, 1992–2007) and Institute World Bank Project Director (2021–2024).</p>
-          </article>
-          <article class="card">
-            <div class="card-kicker">2010 – 2015</div>
-            <h3>Principal, VPCOE Baramati</h3>
-            <p>Savitribai Phule Pune University — Instituted Energy Engineering PG Program under the Obama-Singh Knowledge Initiative with NC State University (USA).</p>
-          </article>
+
+        <!-- Variant 1: LinkedIn-style Grouped Timeline -->
+        <div class="exp-variant" id="exp-timeline-view">
+          <div class="exp-sheet">
+            <!-- Grouped Organization: Dr. BATU -->
+            <div class="exp-org-block">
+              <div class="exp-row">
+                <div class="exp-logo exp-logo-crest" aria-hidden="true">DB</div>
+                <div>
+                  <div class="exp-org-title">Dr. Babasaheb Ambedkar Technological University</div>
+                  <div class="exp-org-meta">37 yrs</div>
+                </div>
+              </div>
+
+              <div class="exp-timeline">
+                <div class="exp-role-row">
+                  <div class="exp-rail" aria-hidden="true"><span class="exp-dot"></span></div>
+                  <div>
+                    <div class="exp-role-head">
+                      <div class="exp-role-title">Professor</div>
+                      <span class="exp-present-badge">Present</span>
+                    </div>
+                    <div class="exp-sub">Full-time</div>
+                    <div class="exp-meta">Aug 2008 – Present &middot; 18 yrs 5 mos</div>
+                    <div class="exp-meta">Raigad, Maharashtra, India</div>
+                    <div class="exp-skill">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20"/><path d="M12 21L8 9l4-6 4 6-4 12z"/></svg>
+                      <span>University Teaching</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="exp-role-row">
+                  <div class="exp-rail" aria-hidden="true"><span class="exp-dot"></span></div>
+                  <div>
+                    <div class="exp-role-title">Professor and Head</div>
+                    <div class="exp-meta">Aug 2008 – May 2010 &middot; 1 yr 10 mos</div>
+                    <div class="exp-meta">Maharashtra state India</div>
+                    <div class="exp-skill">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20"/><path d="M12 21L8 9l4-6 4 6-4 12z"/></svg>
+                      <span>University Teaching</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="exp-role-row">
+                  <div class="exp-rail" aria-hidden="true"><span class="exp-dot"></span></div>
+                  <div>
+                    <div class="exp-role-title">Asst. Professor and HoD, E&amp;TC</div>
+                    <div class="exp-meta">Aug 1995 – Jul 2008 &middot; 13 yrs</div>
+                  </div>
+                </div>
+
+                <div class="exp-role-row">
+                  <div class="exp-rail" aria-hidden="true"><span class="exp-dot"></span></div>
+                  <div>
+                    <div class="exp-role-title">Controller of Examinations</div>
+                    <div class="exp-sub">Full-time</div>
+                    <div class="exp-meta">Jan 1990 – Jan 2008 &middot; 18 yrs 1 mo</div>
+                    <div class="exp-skill">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20"/><path d="M12 21L8 9l4-6 4 6-4 12z"/></svg>
+                      <span>University Teaching</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Department of E&TC -->
+            <div class="exp-org-block">
+              <div class="exp-row">
+                <div class="exp-logo exp-logo-geo" aria-hidden="true"></div>
+                <div>
+                  <div class="exp-role-title">Department of Electronics and Telecommunication</div>
+                  <div class="exp-org-meta">DR. B A T University, Lonere</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Principal, Pune University -->
+            <div class="exp-org-block">
+              <div class="exp-row">
+                <div class="exp-logo exp-logo-blue" aria-hidden="true">Principal</div>
+                <div>
+                  <div class="exp-role-title">Principal, Pune University 2010–2015</div>
+                  <div class="exp-sub">Principal Pune University</div>
+                  <div class="exp-meta">May 2010 – May 2015 &middot; 5 yrs 1 mo</div>
+                  <p class="exp-desc">
+                    Professor of Electronics and Telecommunication Engineering at Dr. Babasaheb Ambedkar Technological University, Lonere, Raigad.
+                  </p>
+                  <div class="exp-skill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20"/><path d="M12 21L8 9l4-6 4 6-4 12z"/></svg>
+                    <span>University Teaching</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Principal, VPCOE -->
+            <div class="exp-org-block">
+              <div class="exp-row">
+                <div class="exp-logo exp-logo-geo" aria-hidden="true"></div>
+                <div>
+                  <div class="exp-role-title">Principal, VPCOE, Pune University</div>
+                  <div class="exp-sub">VPCOE Baramati</div>
+                  <div class="exp-meta">May 2010 – May 2015 &middot; 5 yrs 1 mo</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Director - International Relations, PCU Pune -->
+            <div class="exp-org-block">
+              <div class="exp-row">
+                <div class="exp-logo exp-logo-crest" aria-hidden="true">PCU</div>
+                <div>
+                  <div class="exp-role-head">
+                    <div class="exp-role-title">Director – International Relations</div>
+                    <span class="exp-present-badge">Oct 2026</span>
+                  </div>
+                  <div class="exp-sub">Pimpri Chinchwad University (PCU), Pune</div>
+                  <p class="exp-desc">
+                    Leading global university partnerships, student/faculty exchange programs, and collaborative research initiatives.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Variant 2: Original 3-Column Leadership Cards -->
+        <div class="exp-variant hidden" id="exp-cards-view">
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-kicker">Oct 2026</div>
+              <h3>Director – International Relations</h3>
+              <p>PCU, Pune — Leading global university partnerships, student/faculty exchange programs, and collaborative research initiatives.</p>
+            </article>
+            <article class="card">
+              <div class="card-kicker">1995 – 2024</div>
+              <h3>Dean, Registrar &amp; Controller of Examinations</h3>
+              <p>Dr. BATU Lonere — Also served as Head of Department (ENTC, 1992–2007) and Institute World Bank Project Director (2021–2024).</p>
+            </article>
+            <article class="card">
+              <div class="card-kicker">2010 – 2015</div>
+              <h3>Principal, VPCOE Baramati</h3>
+              <p>Savitribai Phule Pune University — Instituted Energy Engineering PG Program under the Obama-Singh Knowledge Initiative with NC State University (USA).</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -509,6 +876,22 @@
         document.documentElement.setAttribute('data-theme', btn.dataset.set);
         buttons.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
+      });
+    });
+
+    const expButtons = document.querySelectorAll('.variant-btn');
+    const expTimeline = document.getElementById('exp-timeline-view');
+    const expCards = document.getElementById('exp-cards-view');
+    expButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isTimeline = btn.dataset.expView === 'timeline';
+        expTimeline.classList.toggle('hidden', !isTimeline);
+        expCards.classList.toggle('hidden', isTimeline);
+        expButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
       });
     });
   </script>
