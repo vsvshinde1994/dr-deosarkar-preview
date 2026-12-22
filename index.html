@@ -152,12 +152,31 @@
     nav.site-nav a:hover { color: var(--fg); }
 
     /* Hero */
-    .hero { border-bottom: 1px solid var(--border); padding: 64px 0 58px; }
+    .hero { border-bottom: 1px solid var(--border); padding: 56px 0 52px; }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
-      gap: 48px;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 44px;
       align-items: center;
+    }
+    .hero-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .portrait-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+    }
+    .portrait-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: 50% 18%;
+      border-radius: calc(var(--radius) - 3px);
+      display: block;
     }
     .eyebrow {
       font-family: var(--font-mono);
@@ -215,7 +234,7 @@
       overflow: hidden;
     }
     .ledger-row {
-      padding: 16px 20px;
+      padding: 12px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
@@ -225,7 +244,7 @@
     .ledger-row:last-child { border-bottom: none; }
     .ledger-val {
       font-family: var(--font-display);
-      font-size: 24px;
+      font-size: 21px;
       font-weight: 700;
       color: var(--fg);
       white-space: nowrap;
@@ -355,22 +374,34 @@
           </div>
         </div>
 
-        <div class="ledger">
-          <div class="ledger-row">
-            <span class="ledger-val">150+</span>
-            <span class="ledger-lbl">Peer-Reviewed Papers<br />&amp; 12 Book Chapters</span>
+        <div class="hero-aside">
+          <div class="portrait-card">
+            <img
+              src="./profile.png"
+              alt="Dr. S B Deosarkar"
+              class="portrait-img"
+              width="800"
+              height="800"
+            />
           </div>
-          <div class="ledger-row">
-            <span class="ledger-val">16 Ph.D.</span>
-            <span class="ledger-lbl">Scholars Guided<br />60+ Postgraduates</span>
-          </div>
-          <div class="ledger-row">
-            <span class="ledger-val">₹70 Cr+</span>
-            <span class="ledger-lbl">World Bank TEQIP &amp;<br />Research Grants Led</span>
-          </div>
-          <div class="ledger-row">
-            <span class="ledger-val">03</span>
-            <span class="ledger-lbl">Patents Granted<br />(2 Intl. in 2024)</span>
+
+          <div class="ledger">
+            <div class="ledger-row">
+              <span class="ledger-val">150+</span>
+              <span class="ledger-lbl">Peer-Reviewed Papers<br />&amp; 12 Book Chapters</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-val">16 Ph.D.</span>
+              <span class="ledger-lbl">Scholars Guided<br />60+ Postgraduates</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-val">₹70 Cr+</span>
+              <span class="ledger-lbl">World Bank TEQIP &amp;<br />Research Grants Led</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-val">03</span>
+              <span class="ledger-lbl">Patents Granted<br />(2 Intl. in 2024)</span>
+            </div>
           </div>
         </div>
       </div>
