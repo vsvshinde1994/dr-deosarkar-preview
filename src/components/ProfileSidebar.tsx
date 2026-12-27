@@ -31,7 +31,11 @@ export function ProfileSidebar() {
         </div>
 
         <div className="sidebar-actions">
-          <a href="#grants" className="btn btn-primary btn-block">
+          <a
+            href={`${import.meta.env.BASE_URL}Dr_S_B_Deosarkar_Academic_CV.pdf`}
+            download="Dr_S_B_Deosarkar_Academic_CV.pdf"
+            className="btn btn-primary btn-block"
+          >
             Download Academic CV
           </a>
           <a
