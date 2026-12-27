@@ -714,3 +714,273 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Print / Academic CV PDF Layout */
+@page {
+  size: A4 portrait;
+  margin: 10mm 11mm;
+}
+
+@media print {
+  :root,
+  [data-theme="champagne"],
+  [data-theme="forest"],
+  [data-theme="navy"] {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-alt: #f5f2eb;
+    --fg: #1c221e;
+    --fg-muted: #424b45;
+    --fg-subtle: #5c655f;
+    --border: #d8d2c7;
+    --accent: #143a2e;
+    --accent-soft: #eaf1ee;
+    --cta-bg: #143a2e;
+    --cta-fg: #f9f7f2;
+    --font-display: "Newsreader", Georgia, serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --radius: 7px;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1c221e !important;
+    font-size: 11px;
+    line-height: 1.38;
+  }
+
+  .switcher-bar,
+  .sidebar-nav,
+  .variant-toggle,
+  .sidebar-actions .btn-primary {
+    display: none !important;
+  }
+
+  .layout-container {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .sidebar {
+    position: static;
+    margin-bottom: 12px;
+  }
+
+  .sidebar-card {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 4px;
+    align-items: start;
+    padding: 12px 14px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .portrait-wrap {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    width: 112px;
+    height: 112px;
+    padding: 3px;
+  }
+
+  .sidebar-eyebrow {
+    grid-column: 2;
+    margin-top: 0;
+  }
+
+  .sidebar-name {
+    grid-column: 2;
+    font-size: 24px;
+    line-height: 1.08;
+  }
+
+  .sidebar-sub {
+    grid-column: 2;
+    font-size: 11.5px;
+  }
+
+  .sidebar-bio {
+    grid-column: 2;
+    font-size: 10.5px;
+    line-height: 1.42;
+  }
+
+  .stats-grid {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .stat-tile {
+    padding: 6px 9px;
+  }
+
+  .stat-val {
+    font-size: 15px;
+  }
+
+  .stat-lbl {
+    font-size: 8.5px;
+  }
+
+  .sidebar-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    margin-top: 6px;
+    padding-top: 7px;
+    border-top: 1px solid var(--border);
+  }
+
+  .sidebar-actions .btn-secondary {
+    width: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    font-size: 10px;
+    justify-content: flex-start;
+  }
+
+  .sidebar-footer {
+    grid-column: 1 / -1;
+    border-top: none;
+    padding-top: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    align-items: baseline;
+    font-size: 9.5px;
+  }
+
+  .sidebar-phone {
+    margin-bottom: 0;
+  }
+
+  .main-content {
+    gap: 11px;
+  }
+
+  .panel-section {
+    scroll-margin-top: 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .sec-head {
+    margin-bottom: 6px;
+  }
+
+  .sec-title {
+    font-size: 16.5px;
+  }
+
+  .exp-sheet {
+    padding: 11px 13px;
+  }
+
+  .exp-two-col {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 14px;
+  }
+
+  .exp-col-secondary {
+    border-left: 1px solid var(--border);
+    border-top: none;
+    padding-left: 14px;
+    padding-top: 0;
+    gap: 9px;
+  }
+
+  .exp-side-item + .exp-side-item {
+    padding-top: 9px;
+  }
+
+  .exp-logo {
+    width: 32px;
+    height: 32px;
+    font-size: 10px;
+  }
+
+  .exp-logo-blue {
+    font-size: 6.5px;
+    letter-spacing: -0.02em;
+  }
+
+  .exp-row,
+  .exp-role-row {
+    grid-template-columns: 32px 1fr;
+    gap: 9px;
+  }
+
+  .exp-role-row {
+    padding-bottom: 8px;
+  }
+
+  .exp-org-title {
+    font-size: 12px;
+  }
+
+  .exp-role-title {
+    font-size: 11.5px;
+  }
+
+  .exp-sub,
+  .exp-meta,
+  .exp-desc,
+  .exp-skill {
+    font-size: 9.8px;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .card {
+    padding: 10px 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .card h3 {
+    font-size: 12.5px;
+    margin-top: 3px;
+  }
+
+  .card p,
+  .card li {
+    font-size: 9.8px;
+    line-height: 1.38;
+  }
+
+  .card ul {
+    margin-top: 5px;
+    gap: 3px;
+  }
+
+  .tag-row {
+    margin-top: 6px;
+    gap: 4px;
+  }
+
+  .tag {
+    font-size: 8.5px;
+    padding: 1px 5px;
+  }
+}
